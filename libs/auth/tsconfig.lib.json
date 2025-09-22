@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "outDir": "../dist/out-tsc",
+        "declaration": true,
+        "types": ["node"]
+    },
+    "include": [
+        "src/**/*.ts",
+        "../../apps/api/src/app/controllers/log/log.controller.ts",
+        "../../apps/api/src/app/controllers/log/index.ts",
+        "../../apps/api/src/app/services/log/index.ts",
+        "../../apps/api/src/app/services/log/log.service.ts"
+    ],
+    "exclude": ["auth/jest.config.ts", "src/**/*.spec.ts", "src/**/*.test.ts"]
+}

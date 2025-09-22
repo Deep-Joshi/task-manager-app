@@ -1,0 +1,50 @@
+<div class="container">
+    <!-- Error / Success banners -->
+    <div *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</div>
+
+    <!-- Date/Time picker -->
+    <div class="board-header">
+        <span class="whitespace-nowrap">From</span>
+        <input type="datetime-local" [(ngModel)]="start" class="input flex-1" />
+        <span class="whitespace-nowrap">To</span>
+        <input type="datetime-local" [(ngModel)]="end" class="input flex-1" />
+        <div class="button-filter-clear">
+            <button (click)="applyFilter()" class="action-button">Filter</button>
+            <button (click)="clearFilter()" class="action-button">Clear</button>
+        </div>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="table-container">
+        <br />
+        <table class="log-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Request ID</th>
+                    <th>Level</th>
+                    <th>User ID</th>
+                    <th>Role</th>
+                    <th>Message</th>
+                    <th>Tags</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let log of logs">
+                    <td class="p-2">{{ formatLocalDate(log.timestamp) }}</td>
+                    <td class="p-2">{{ formatLocalTime(log.timestamp) }}</td>
+                    <td>{{ log.requestId }}</td>
+                    <td>
+                        {{ log.level }}
+                    </td>
+
+                    <td>{{ log.userId }}</td>
+                    <td>{{ log.userRole }}</td>
+                    <td>{{ log.message }}</td>
+                    <td>{{ log.tags?.join(', ') }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

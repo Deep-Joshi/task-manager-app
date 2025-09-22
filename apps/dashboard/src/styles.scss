@@ -1,0 +1,132 @@
+/* ------------------------------
+   1. Tailwind Base & Reset
+--------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------
+   2. Custom Fonts (optional)
+--------------------------------- */
+/* Example using Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ------------------------------
+   3. CSS Variables (Light & Dark Mode)
+--------------------------------- */
+:root {
+    --color-bg: #f9fafb;
+    --color-text: #1f2937;
+    --color-primary: #3b82f6;
+    --color-accent: #2563eb;
+    --color-error: #ef4444;
+    --color-border: #d1d5db;
+}
+
+.dark {
+    --color-bg: #111827;
+    --color-text: #f9fafb;
+    --color-primary: #60a5fa;
+    --color-accent: #3b82f6;
+    --color-error: #f87171;
+    --color-border: #374151;
+}
+
+/* ------------------------------
+   4. Global Element Styles
+--------------------------------- */
+html,
+body {
+    @apply m-0 p-0 box-border min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300;
+}
+
+a {
+    @apply text-[var(--color-accent)] hover:underline transition;
+}
+
+button {
+    @apply focus:outline-none;
+}
+
+/* ------------------------------
+   5. Reusable Utility Classes
+--------------------------------- */
+.page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.card {
+    @apply bg-white dark:bg-gray-800 rounded-lg shadow p-6 transition-colors;
+}
+
+.section-title {
+    @apply text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4;
+}
+
+.text-muted {
+    @apply text-gray-500 dark:text-gray-400;
+}
+
+/* ------------------------------
+   6. Forms (Custom Styling)
+--------------------------------- */
+input,
+textarea,
+select {
+    @apply w-full px-3 py-2 border border-[var(--color-border)] bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm transition;
+}
+
+input:disabled,
+textarea:disabled {
+    @apply bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed;
+}
+
+/* Error styles */
+.input-error {
+    @apply border-[var(--color-error)] focus:border-[var(--color-error)] focus:ring-[var(--color-error)];
+}
+
+/* ------------------------------
+   7. Transitions & Animations
+--------------------------------- */
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out both;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------------
+   8. Scrollbar Styling (Optional)
+--------------------------------- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 100, 100, 0.3);
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100, 100, 100, 0.5);
+}
+
+/* ------------------------------
+   9. Accessibility Helpers
+--------------------------------- */
+.sr-only {
+    @apply absolute w-px h-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+}

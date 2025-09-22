@@ -1,0 +1,169 @@
+<div class="container">
+    <div *ngIf="errorMessage" class="error-banner">
+        {{ errorMessage }}
+    </div>
+    <div *ngIf="successMessage" class="success-banner">
+        {{ successMessage }}
+    </div>
+
+    <div class="board-header">
+        <button class="button" *ngIf="canCreateTask" (click)="openCreateTaskModal()">
+            + Create Task
+        </button>
+        <!-- Search -->
+        <input
+            type="text"
+            placeholder="Search task by title or description"
+            [(ngModel)]="searchText"
+            (input)="updateColumns()"
+            class="input search-input"
+        />
+
+        <!-- Filter + Clear -->
+        <div class="board-controls">
+            <select [(ngModel)]="categoryFilter" (change)="updateColumns()" class="input w-3/4">
+                <option value="">Filter by task category</option>
+                <option *ngFor="let cat of taskCategories" [value]="cat">
+                    {{ cat }}
+                </option>
+            </select>
+            <button type="button" (click)="clearCategoryFilter()" class="button w-1/4">
+                Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div
+        *ngIf="showModal"
+        class="modal-overlay fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50"
+    >
+        <div
+            class="modal-content bg-white dark:bg-gray-800 rounded-lg shadow-xl p-8 max-w-md w-full mx-4"
+        >
+            <h1 class="modal-title text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                {{ isEditing ? 'Edit Task' : 'Create Task' }}
+            </h1>
+
+            <form [formGroup]="taskForm" (ngSubmit)="saveTask()" class="space-y-6">
+                <div *ngIf="!isEditing" class="space-y-3">
+                    <label
+                        for="organizationSelect"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                        >Select Organization:</label
+                    >
+                    <select
+                        formControlName="organizationName"
+                        id="organizationSelect"
+                        (change)="onOrganizationChange($event)"
+                        class="input w-full"
+                    >
+                        <option *ngFor="let org of organizations" [value]="org.name">
+                            {{ org.name }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                        >Title</label
+                    >
+                    <input type="text" formControlName="title" class="input w-full" />
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                        >Description</label
+                    >
+                    <textarea
+                        formControlName="description"
+                        class="input w-full h-24 resize-none"
+                    ></textarea>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                        >Category</label
+                    >
+                    <select formControlName="category" class="input w-full">
+                        <option *ngFor="let cat of taskCategories" [value]="cat">
+                            {{ cat }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                        >Status</label
+                    >
+                    <select formControlName="status" class="input w-full">
+                        <option *ngFor="let s of TaskStatus | keyvalue" [value]="s.value">
+                            {{ s.value }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="flex space-x-3 pt-6 w-full">
+                    <button
+                        type="button-edit-delete flex gap-2 mt-2"
+                        class="button-create-update flex-1"
+                        (click)="saveTask()"
+                    >
+                        {{ isEditing ? 'Update' : 'Create' }}
+                    </button>
+                    <button
+                        type="button-edit-delete flex gap-2 mt-2"
+                        class="button-cancel flex-1"
+                        (click)="closeModal()"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Board -->
+    <div class="board-columns">
+        <div
+            *ngFor="let column of columns"
+            cdkDropList
+            [id]="column.status"
+            [cdkDropListData]="column.tasks"
+            [cdkDropListConnectedTo]="connectedDropLists"
+            (cdkDropListDropped)="drop($event, column.status)"
+            class="column"
+        >
+            <h4 class="header-title">
+                {{ column.status === 'InProgress' ? 'In Progress' : column.status }}
+            </h4>
+            <div class="flex flex-col gap-3 flex-grow overflow-y-auto">
+                <div *ngFor="let task of column.tasks" cdkDrag class="task-card">
+                    <div class="flex justify-between items-start">
+                        <div class="label-title">{{ task.title }}</div>
+                        <p class="label">Description: {{ task.description || 'No description' }}</p>
+                        <span class="label"> Category: {{ task.category }} </span>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500 dark:text-gray-300">
+                        <div class="button-edit-delete flex gap-2 mt-2">
+                            <button
+                                *ngIf="canUpdateTask(task)"
+                                class="action-button w-1/2"
+                                (click)="openEditTaskModal(task)"
+                            >
+                                ✏ Edit
+                            </button>
+                            <button
+                                *ngIf="canDeleteTask(task)"
+                                class="action-button w-1/2"
+                                (click)="deleteTask(task)"
+                            >
+                                🗑 Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

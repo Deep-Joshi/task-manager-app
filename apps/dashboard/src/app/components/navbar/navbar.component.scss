@@ -1,0 +1,47 @@
+.navbar {
+    @apply w-full bg-gray-900 border-blue-200 shadow-sm;
+}
+
+.navbar-title {
+    @apply text-2xl font-bold text-white;
+}
+
+.navbar-menu-item {
+    @apply font-bold text-white;
+}
+
+.navbar-content {
+    @apply mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14;
+}
+
+.logo .app-title {
+    @apply text-lg font-semibold hover:underline;
+}
+
+.actions {
+    @apply flex items-center gap-4;
+}
+
+.icon-button {
+    @apply w-8 h-8 flex flex-col items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-100 shadow transition-colors duration-200;
+}
+
+.icon {
+    @apply w-2 h-2;
+}
+
+.username {
+    @apply text-sm text-gray-800 dark:text-gray-200;
+}
+
+.logout-button {
+    @apply text-sm text-red-500 hover:text-red-600 dark:hover:text-red-400 transition;
+}
+
+.login-link {
+    @apply text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300;
+}
+
+.separator {
+    @apply w-2 h-full bg-white;
+}

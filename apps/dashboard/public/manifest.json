@@ -1,0 +1,30 @@
+{
+    "name": "Secure Task Manager",
+    "short_name": "TaskManager",
+    "description": "A secure and efficient task management dashboard.",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#1976d2",
+    "icons": [
+        {
+            "src": "https://images-platform.99static.com/SgvhKnxFiHgQhr48V3x-DbE0bvA=/13x1047:974x2008/500x500/top/smart/99designs-contests-attachments/97/97388/attachment_97388490",
+            "sizes": "500x500",
+            "type": "image/png"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "https://images-platform.99static.com/SgvhKnxFiHgQhr48V3x-DbE0bvA=/13x1047:974x2008/500x500/top/smart/99designs-contests-attachments/97/97388/attachment_97388490",
+            "sizes": "500x500",
+            "type": "image/png",
+            "form_factor": "wide"
+        },
+        {
+            "src": "https://images-platform.99static.com/SgvhKnxFiHgQhr48V3x-DbE0bvA=/13x1047:974x2008/500x500/top/smart/99designs-contests-attachments/97/97388/attachment_97388490",
+            "sizes": "500x500",
+            "type": "image/png"
+        }
+    ],
+    "lang": "en"
+}

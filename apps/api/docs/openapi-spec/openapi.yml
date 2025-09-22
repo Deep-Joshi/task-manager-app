@@ -1,0 +1,260 @@
+openapi: 3.1.0
+info:
+  title: Secure Task Management App
+  version: 1.0.0
+  description: APIs for managing tasks
+servers:
+  - url: http//localhost:3000/api
+    description: Local development server
+paths:
+  /tasks:
+    get:
+      summary: Get all tasks
+      tags:
+        - Tasks
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TaskResponseDTO'
+
+    post:
+      summary: Create a new task
+      tags:
+        - Tasks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskDTO'
+      responses:
+        '201':
+          description: Task successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponseDTO'
+        '400':
+          description: Validation error
+
+  /tasks/{id}:
+    put:
+      summary: Update an existing task
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the task to update
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaskDTO'
+      responses:
+        '200':
+          description: Task successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponseDTO'
+        '400':
+          description: Validation error
+        '404':
+          description: Task not found
+
+    delete:
+      summary: Delete a task by ID
+      tags:
+        - Tasks
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the task to delete
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Task successfully deleted. No content returned.
+        '404':
+          description: Task not found
+
+  /audit-log:
+    get:
+      summary: Get audit logs
+      tags:
+        - Audit Logs
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of audit logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LogResponseDTO'
+        '401':
+          description: Unauthorized - Invalid or missing JWT token
+        '403':
+          description: Forbidden - Insufficient permissions (Administrator role required)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    TaskCategory:
+      type: string
+      enum:
+        - Feature
+        - Bug
+        - Spike
+        - Task
+
+    TaskStatus:
+      type: string
+      enum:
+        - Todo
+        - InProgress
+        - Blocked
+        - Done
+
+    BaseTaskDTO:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          example: Build login page
+
+    CreateTaskDTO:
+      allOf:
+        - $ref: '#/components/schemas/BaseTaskDTO'
+        - type: object
+          required:
+            - description
+            - category
+            - status
+          properties:
+            description:
+              type: string
+              example: Implement UI and API integration
+            category:
+              $ref: '#/components/schemas/TaskCategory'
+            status:
+              $ref: '#/components/schemas/TaskStatus'
+
+    UpdateTaskDTO:
+      allOf:
+        - $ref: '#/components/schemas/BaseTaskDTO'
+        - type: object
+          required:
+            - id
+            - description
+            - category
+            - status
+            - organizationId
+          properties:
+            id:
+              type: integer
+              example: 1
+            description:
+              type: string
+              example: Update login flow
+            category:
+              $ref: '#/components/schemas/TaskCategory'
+            status:
+              $ref: '#/components/schemas/TaskStatus'
+            organizationId:
+              type: integer
+              example: 101
+
+    TaskResponseDTO:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - category
+        - status
+        - organizationId
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Build login page
+        description:
+          type: string
+          example: Implement UI and API integration
+        category:
+          $ref: '#/components/schemas/TaskCategory'
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        organizationId:
+          type: integer
+          example: 101
+
+    LogLevel:
+      type: string
+      enum:
+        - INFO
+        - WARN
+        - ERROR
+        - DEBUG
+
+    LogResponseDTO:
+      type: object
+      required:
+        - id
+        - timestamp
+        - requestId
+        - level
+        - userId
+        - userRole
+        - message
+      properties:
+        id:
+          type: integer
+          example: 1
+        timestamp:
+          type: string
+          format: date-time
+          example: "2024-01-15T10:30:00.000Z"
+        requestId:
+          type: string
+          example: "req-123"
+        level:
+          $ref: '#/components/schemas/LogLevel'
+        userId:
+          type: integer
+          example: 1
+        userRole:
+          type: string
+          example: "Administrator"
+        message:
+          type: string
+          example: "User created a new task"
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["task", "create"]
