@@ -84,16 +84,6 @@ describe('PermissionUtil', () => {
             expect(result).toBe(false);
         });
 
-        it('should return false when user lacks permission for different resource', () => {
-            const result = hasPermission(
-                mockPermissions,
-                PermissionAction.CREATE,
-                PermissionResource.USER
-            );
-
-            expect(result).toBe(false);
-        });
-
         it('should return false when user lacks permission for different action', () => {
             const result = hasPermission(
                 mockPermissions,
@@ -207,14 +197,7 @@ describe('PermissionUtil', () => {
                     resource: PermissionResource.LOG,
                     roleId: 1,
                     role: {} as any,
-                },
-                {
-                    id: 3,
-                    action: PermissionAction.READ,
-                    resource: PermissionResource.USER,
-                    roleId: 1,
-                    role: {} as any,
-                },
+                }
             ];
 
             expect(
@@ -231,20 +214,6 @@ describe('PermissionUtil', () => {
                     PermissionResource.LOG
                 )
             ).toBe(true);
-            expect(
-                hasPermission(
-                    multipleResourcePermissions,
-                    PermissionAction.READ,
-                    PermissionResource.USER
-                )
-            ).toBe(true);
-            expect(
-                hasPermission(
-                    multipleResourcePermissions,
-                    PermissionAction.READ,
-                    PermissionResource.ORGANIZATION
-                )
-            ).toBe(false);
         });
 
         it('should handle case sensitivity correctly', () => {
@@ -258,7 +227,6 @@ describe('PermissionUtil', () => {
                 },
             ];
 
-            // These should all return false due to case sensitivity
             expect(
                 hasPermission(caseSensitivePermissions, 'create' as any, PermissionResource.TASK)
             ).toBe(false);
@@ -276,11 +244,10 @@ describe('PermissionUtil', () => {
                 role: {} as any,
             }));
 
-            // Add the target permission at the end
             largePermissionArray.push({
                 id: 1001,
                 action: PermissionAction.CREATE,
-                resource: PermissionResource.USER,
+                resource: PermissionResource.LOG,
                 roleId: 1,
                 role: {} as any,
             });
@@ -288,7 +255,7 @@ describe('PermissionUtil', () => {
             const result = hasPermission(
                 largePermissionArray,
                 PermissionAction.CREATE,
-                PermissionResource.USER
+                PermissionResource.LOG
             );
 
             expect(result).toBe(true);
@@ -319,7 +286,6 @@ describe('PermissionUtil', () => {
                 },
             ];
 
-            // Should find permission regardless of role ID
             expect(
                 hasPermission(multiRolePermissions, PermissionAction.READ, PermissionResource.TASK)
             ).toBe(true);

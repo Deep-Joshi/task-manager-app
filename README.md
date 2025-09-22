@@ -111,7 +111,7 @@ This project uses NX monorepo architecture for the following benefits:
 
 ```
 ├── apps/
-│   ├── dashboard/          # Angular frontend application
+│   ├── dashboard/         # Angular frontend application
 │   └── api/               # NestJS backend application
 ├── libs/
 │   ├── auth/              # Authentication & authorization library
@@ -158,16 +158,6 @@ The application uses a hierarchical organization model with role-based access co
 - **Permission** - Granular permissions for resources and actions
 - **Task** - Tasks assigned to organizations
 - **Log** - Audit trail for all user actions
-
-### Entity Relationships
-
-```
-Organization (1) ──→ (N) User
-Organization (1) ──→ (N) Task
-User (N) ──→ (1) Role
-Role (1) ──→ (N) Permission
-User (1) ──→ (N) Log
-```
 
 ### Key Fields
 

@@ -7,7 +7,6 @@ import { LogService } from '../../../src/app/services/log/log.service';
 import { User, Organization, Role, RoleType } from '@secure-task-manager-app/data';
 import * as bcrypt from 'bcrypt';
 
-// Mock bcrypt module
 jest.mock('bcrypt', () => ({
     hash: jest.fn(),
     compare: jest.fn(),
@@ -48,7 +47,7 @@ describe(AuthService.name, () => {
 
     const mockUser: User = {
         id: 1,
-        email: 'john.doe@amazing.com',
+        email: 'randomuser@amazing.com',
         password: 'hashedPassword123',
         organizationId: 1,
         roleId: 1,
@@ -205,7 +204,7 @@ describe(AuthService.name, () => {
     describe('validateUser', () => {
         it('should successfully validate user credentials', async () => {
             const requestId = 'req-123';
-            const email = 'john.doe@amazing.com';
+            const email = 'randomuser@amazing.com';
             const password = 'password123';
             const hashedPassword = 'hashedPassword123';
 
@@ -234,14 +233,14 @@ describe(AuthService.name, () => {
 
         it('should throw error for invalid credentials', async () => {
             const requestId = 'req-123';
-            const email = 'john.doe@amazing.com';
+            const email = 'randomuser@amazing.com';
             const password = 'wrongpassword';
 
             (bcrypt.compare as jest.Mock).mockResolvedValue(false);
             mockUserRepository.findOne.mockResolvedValue(mockUser);
 
             await expect(service.validateUser(requestId, email, password)).rejects.toThrow(
-                'Could not validate user: john.doe@amazing.com due to an error'
+                'Could not validate user: randomuser@amazing.com due to an error'
             );
         });
 
@@ -259,14 +258,14 @@ describe(AuthService.name, () => {
 
         it('should handle bcrypt comparison errors', async () => {
             const requestId = 'req-123';
-            const email = 'john.doe@amazing.com';
+            const email = 'randomuser@amazing.com';
             const password = 'password123';
 
             (bcrypt.compare as jest.Mock).mockRejectedValue(new Error('Comparison failed'));
             mockUserRepository.findOne.mockResolvedValue(mockUser);
 
             await expect(service.validateUser(requestId, email, password)).rejects.toThrow(
-                'Could not validate user: john.doe@amazing.com due to an error'
+                'Could not validate user: randomuser@amazing.com due to an error'
             );
         });
     });

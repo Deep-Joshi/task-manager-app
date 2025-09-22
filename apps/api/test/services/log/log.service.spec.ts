@@ -12,7 +12,6 @@ import {
 } from '@secure-task-manager-app/data';
 import { hasPermission } from '../../../src/app/utilities/permission.util';
 
-// Mock the permission utility
 jest.mock('../../../src/app/utilities/permission.util', () => ({
     hasPermission: jest.fn(),
 }));

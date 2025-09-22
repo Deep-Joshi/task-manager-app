@@ -15,7 +15,7 @@ describe(AuthController.name, () => {
 
     const mockUser: User = {
         id: 1,
-        email: 'john.doe@amazing.com',
+        email: 'randomuser@amazing.com',
         password: 'hashedPassword123',
         organizationId: 1,
         roleId: 1,
@@ -135,7 +135,7 @@ describe(AuthController.name, () => {
     describe('login', () => {
         it('should successfully authenticate a user and return access token', async () => {
             const loginData = {
-                email: 'john.doe@amazing.com',
+                email: 'randomuser@amazing.com',
                 password: 'password123',
             };
 
@@ -163,7 +163,7 @@ describe(AuthController.name, () => {
 
         it('should handle login with incorrect credentials', async () => {
             const invalidCredentials = {
-                email: 'john.doe@amazing.com',
+                email: 'randomuser@amazing.com',
                 password: 'wrongpassword',
             };
 
@@ -192,7 +192,7 @@ describe(AuthController.name, () => {
 
         it('should handle JWT token generation failure', async () => {
             const loginData = {
-                email: 'john.doe@amazing.com',
+                email: 'randomuser@amazing.com',
                 password: 'password123',
             };
 
@@ -210,7 +210,7 @@ describe(AuthController.name, () => {
 
         it('should generate unique request IDs for validation and login', async () => {
             const loginData = {
-                email: 'john.doe@amazing.com',
+                email: 'randomuser@amazing.com',
                 password: 'password123',
             };
 
